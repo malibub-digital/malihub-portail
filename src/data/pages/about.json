@@ -1,0 +1,70 @@
+{
+  "header": {
+    "eyebrow": "À propos de MaliHub",
+    "title": "Un collectif de travail au service de l'intérêt public",
+    "subtitle": "MaliHub rassemble des Maliens — ingénieurs, designers, chefs de produit et spécialistes du numérique — organisés pour concevoir des outils concrets et accompagner la modernisation des services d'intérêt public."
+  },
+  "mission": {
+    "title": "Notre mission",
+    "body": "Nous partons des problèmes vécus sur le terrain par les citoyens et les agents publics. Plutôt que de lancer de grands projets théoriques et coûteux, nous construisons des services numériques simples, réutilisables, souverains et mesurables par leur impact réel."
+  },
+  "methodology": {
+    "title": "Notre méthodologie en 4 étapes",
+    "subtitle": "Une approche itérative inspirée des meilleures pratiques internationales du numérique public.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Identifier",
+        "description": "Repérer un irritant concret rencontré par des usagers ou des agents publics, avec un périmètre clair et un impact mesurable."
+      },
+      {
+        "number": "02",
+        "title": "Investiguer",
+        "description": "Aller à la rencontre du terrain, comprendre les contraintes réelles, valider le besoin et définir une première solution sobre."
+      },
+      {
+        "number": "03",
+        "title": "Construire",
+        "description": "Développer rapidement une première version fonctionnelle en s'appuyant sur nos briques open source (DSML, Sites Faciles, Formulaires Faciles, Mali Connecte)."
+      },
+      {
+        "number": "04",
+        "title": "Évaluer tous les 3 mois",
+        "description": "Mesurer l'usage réel auprès des bénéficiaires chaque trimestre afin d'améliorer, d'étendre ou de réorienter le service en toute transparence."
+      }
+    ]
+  },
+  "principles": {
+    "title": "Nos principes",
+    "items": [
+      {
+        "title": "Autonomie",
+        "description": "Les équipes chargées d'un service disposent de la liberté opérationnelle nécessaire pour décider vite et s'adapter aux réalités du terrain."
+      },
+      {
+        "title": "Transparence",
+        "description": "Code source ouvert, documentation publique, standards partagés et suivi clair des résultats obtenus."
+      },
+      {
+        "title": "Efficacité",
+        "description": "Priorité aux livraisons rapides, à la sobriété technique et à la résolution effective des problèmes des usagers."
+      }
+    ]
+  },
+  "actors": {
+    "title": "Les acteurs & le financement",
+    "body": "MaliHub s'appuie sur la collaboration entre des professionnels bénévoles ou missionnés de la diaspora et du Mali, des agents publics porteurs de projets et des partenaires institutionnels ou techniques. Les ressources sont orientées directement vers la conception, l'hébergement souverain et le déploiement de biens communs numériques réutilisables par tous."
+  },
+  "inspirations": {
+    "title": "Nos inspirations",
+    "subtitle": "Notre démarche s'inspire d'initiatives publiques et civiques qui ont prouvé l'efficacité d'équipes agiles au service de l'État et des citoyens.",
+    "items": [
+      { "name": "Beta.gouv.fr", "country": "France", "description": "Réseau d'incubateurs de services publics numériques centrés sur l'impact." },
+      { "name": "Irembo", "country": "Rwanda", "description": "Portail unifié de référence pour la dématérialisation des démarches citoyennes." },
+      { "name": "Code for Canada", "country": "Canada", "description": "Collaboration entre talents numériques et administrations publiques." },
+      { "name": "USDS.gov", "country": "États-Unis", "description": "Équipe d'ingénierie dédiée à l'amélioration des services publics critiques." },
+      { "name": "TeamDigitale", "country": "Italie", "description": "Transformation numérique fondée sur des briques communes et un design system public." },
+      { "name": "GovTech", "country": "Singapour", "description": "Ingénierie publique pragmatique et infrastructures numériques partagées." }
+    ]
+  }
+}

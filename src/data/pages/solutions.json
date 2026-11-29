@@ -1,0 +1,171 @@
+{
+  "header": {
+    "eyebrow": "Écosystème & Feuille de route",
+    "title": "Solutions numériques & services à venir",
+    "subtitle": "Explorez les briques déjà en production, nos réalisations opérationnelles et les 12 chantiers structurants de notre feuille de route pour les services d'intérêt public."
+  },
+  "items": [
+    {
+      "id": "dsml",
+      "name": "DSML — Design System Mali",
+      "status": "production",
+      "statusLabel": "En production",
+      "category": "Socle & Design",
+      "description": "Bibliothèque de composants accessibles, jetons CSS et bonnes pratiques ergonomiques pour bâtir des interfaces publiques cohérentes et rapides.",
+      "url": "https://dsml.malihub.digital"
+    },
+    {
+      "id": "sites-faciles",
+      "name": "Sites Faciles",
+      "status": "production",
+      "statusLabel": "En production",
+      "category": "Portails institutionnels",
+      "description": "Socle modulaire permettant de déployer rapidement des portails institutionnels accessibles, sobres et administrables via un CMS simplifié.",
+      "url": "https://sites.malihub.digital"
+    },
+    {
+      "id": "formulaires-faciles",
+      "name": "Formulaires Faciles",
+      "status": "production",
+      "statusLabel": "En production",
+      "category": "Démarches en ligne",
+      "description": "Outil de création et de gestion de démarches administratives dématérialisées avec suivi de dossiers et export structuré.",
+      "url": "https://formulaires.malihub.digital"
+    },
+    {
+      "id": "mali-connecte",
+      "name": "Mali Connecte",
+      "status": "production",
+      "statusLabel": "En production",
+      "category": "Identité & Accès",
+      "description": "Service d'authentification unique (SSO) sécurisé pour connecter les agents publics et les usagers aux différents services de l'écosystème.",
+      "url": "https://connect.malihub.digital"
+    },
+    {
+      "id": "mali-job",
+      "name": "Mali Job",
+      "status": "realisation",
+      "statusLabel": "Réalisation",
+      "category": "Emploi & Formation",
+      "description": "Portail d'insertion professionnelle réunissant emplois, stages, formations et appels à projets, accessible en français, bambara et N'Ko.",
+      "url": "https://job.malihub.digital"
+    },
+    {
+      "id": "portail-consulaire",
+      "name": "Portail Consulaire",
+      "status": "realisation",
+      "statusLabel": "Réalisation",
+      "category": "Diaspora & État civil",
+      "description": "Modèle de portail numérique pour les services consulaires et la diaspora : état civil, passeports, rendez-vous et démarches administratives.",
+      "url": ""
+    },
+    {
+      "id": "ia-agent-public",
+      "name": "IA de l'agent public",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Intelligence artificielle",
+      "description": "Assistant souverain pour aider les agents publics dans la rédaction administrative, la synthèse de textes réglementaires et la recherche documentaire.",
+      "url": ""
+    },
+    {
+      "id": "collecte-recettes",
+      "name": "Collecte moderne des recettes",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Finances publiques",
+      "description": "Outils numériques transparents et traçables pour faciliter le recouvrement des recettes locales et nationales.",
+      "url": ""
+    },
+    {
+      "id": "facturation-declaration",
+      "name": "Facturation et déclaration numérique",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Entreprises & Fiscalité",
+      "description": "Simplification des obligations déclaratives et de la facturation électronique pour les entreprises, artisans et contribuables.",
+      "url": ""
+    },
+    {
+      "id": "dialogue-citoyen-intelligent",
+      "name": "Dialogue citoyen intelligent",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Relation usager",
+      "description": "Orientation automatisée et multilingue des usagers vers la bonne démarche administrative, y compris sur mobile et en langues nationales.",
+      "url": ""
+    },
+    {
+      "id": "cloud-souverain-regional",
+      "name": "Cloud souverain régional",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Infrastructure",
+      "description": "Socle d'hébergement maîtrisé garantissant la sécurité, la résilience et la localisation des données publiques sensibles.",
+      "url": ""
+    },
+    {
+      "id": "suite-bureautique-drive",
+      "name": "Suite bureautique et Drive",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Collaboration",
+      "description": "Espace de travail collaboratif open source pour les équipes publiques : édition de documents, partage sécurisé et archivage.",
+      "url": ""
+    },
+    {
+      "id": "aide-decision-agricole",
+      "name": "Aide à la décision agricole",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Agriculture & Territoires",
+      "description": "Diffusion d'indicateurs utiles (météo, prix des marchés, conseils agronomiques) pour appuyer les producteurs et les coopératives.",
+      "url": ""
+    },
+    {
+      "id": "gestion-foncier",
+      "name": "Gestion sécurisée du foncier",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Territoires & Droit",
+      "description": "Numérisation et sécurisation des registres fonciers pour renforcer la fiabilité des titres et réduire les litiges.",
+      "url": ""
+    },
+    {
+      "id": "participation-citoyenne",
+      "name": "Plateforme de Participation Citoyenne",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Vie publique",
+      "description": "Espace ouvert de consultation, de propositions locales et de suivi transparent des projets d'intérêt général.",
+      "url": ""
+    },
+    {
+      "id": "paiement-mobile-souverain",
+      "name": "Paiement Mobile Souverain",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Paiements",
+      "description": "Passerelle interopérable permettant aux citoyens de régler leurs démarches depuis les solutions de paiement mobile courantes.",
+      "url": ""
+    },
+    {
+      "id": "marches-publics",
+      "name": "Marchés Publics",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Transparence",
+      "description": "Portail ouvert de publication des appels d'offres, de soumission dématérialisée et de suivi transparent de la commande publique.",
+      "url": ""
+    },
+    {
+      "id": "paiement-public-dematerialise",
+      "name": "Paiement Public Dématérialisé",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Finances publiques",
+      "description": "Dématérialisation des droits de timbre, redevances et frais administratifs avec délivrance immédiate de justificatifs vérifiables.",
+      "url": ""
+    }
+  ]
+}

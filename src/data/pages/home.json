@@ -1,0 +1,97 @@
+{
+  "hero": {
+    "eyebrow": "Collectif numérique d'intérêt public",
+    "title": "Construire ensemble les services numériques d'intérêt public au Mali",
+    "subtitle": "MaliHub est un collectif de travail de Maliens organisés pour concevoir, déployer et maintenir des outils numériques ouverts, souverains et utiles aux administrations, aux agents publics et aux citoyens.",
+    "primaryCtaLabel": "Découvrir nos solutions",
+    "primaryCtaHref": "/solutions",
+    "secondaryCtaLabel": "Notre démarche",
+    "secondaryCtaHref": "/a-propos"
+  },
+  "productionSection": {
+    "title": "Services en production",
+    "subtitle": "Des briques numériques déjà opérationnelles, conçues selon des standards ouverts pour accélérer la création de services publics fiables et accessibles."
+  },
+  "productionServices": [
+    {
+      "name": "DSML — Design System Mali",
+      "tag": "Design System",
+      "description": "Système de design unifié, accessible et open source pour harmoniser l'identité visuelle et l'ergonomie des services numériques d'intérêt public.",
+      "url": "https://dsml.malihub.digital",
+      "ctaLabel": "Accéder à DSML"
+    },
+    {
+      "name": "Sites Faciles",
+      "tag": "Portails Web",
+      "description": "Générateur et socle de portails institutionnels prêts à l'emploi, conformes au DSML et éditables simplement sans dépendance technique lourde.",
+      "url": "https://sites.malihub.digital",
+      "ctaLabel": "Découvrir Sites Faciles"
+    },
+    {
+      "name": "Formulaires Faciles",
+      "tag": "Démarches en ligne",
+      "description": "Plateforme de dématérialisation des démarches administratives permettant de créer, publier et instruire des formulaires en ligne sécurisés.",
+      "url": "https://formulaires.malihub.digital",
+      "ctaLabel": "Ouvrir Formulaires Faciles"
+    },
+    {
+      "name": "Mali Connecte",
+      "tag": "Identité & SSO",
+      "description": "Brique d'authentification unifiée et sécurisée facilitant l'accès des agents et des usagers à l'ensemble des services numériques connectés.",
+      "url": "https://connect.malihub.digital",
+      "ctaLabel": "Accéder à Mali Connecte"
+    }
+  ],
+  "realisationsSection": {
+    "title": "Réalisations concrètes",
+    "subtitle": "Des services déjà mis en œuvre sur le terrain pour répondre à des besoins concrets d'insertion professionnelle et de démarches administratives."
+  },
+  "realisations": [
+    {
+      "name": "Mali Job",
+      "tag": "Insertion professionnelle",
+      "description": "Plateforme dédiée à l'insertion professionnelle : offres d'emploi, stages, formations, appels à projets et idées d'entreprise, avec une accessibilité multilingue (français, bambara, N'Ko).",
+      "url": "https://job.malihub.digital",
+      "ctaLabel": "Visiter Mali Job"
+    },
+    {
+      "name": "Portail Consulaire",
+      "tag": "Services à la diaspora",
+      "description": "Modèle de portail numérique réplicable pour les services consulaires et la diaspora : information claire sur l'état civil, les passeports, la prise de rendez-vous et les démarches courantes.",
+      "url": "/solutions#realisations",
+      "ctaLabel": "En savoir plus"
+    }
+  ],
+  "domainsSection": {
+    "title": "Nos 4 domaines d'action",
+    "subtitle": "Notre collectif intervient de manière pragmatique sur quatre axes complémentaires au service de l'intérêt général."
+  },
+  "domains": [
+    {
+      "number": "01",
+      "title": "Compétences techniques au service des missions réelles",
+      "description": "Mobiliser des ingénieurs, designers et experts produits au plus près des équipes de terrain pour résoudre des irritants concrets, sans sur-spécification."
+    },
+    {
+      "number": "02",
+      "title": "Modernisation de l'administration",
+      "description": "Simplifier les démarches quotidiennes des citoyens et alléger la charge administrative des agents grâce à des outils numériques simples, fiables et interopérables."
+    },
+    {
+      "number": "03",
+      "title": "Intelligence artificielle de proximité",
+      "description": "Mettre l'IA au service des usages locaux : assistance aux agents publics, orientation des usagers et accessibilité dans les langues nationales."
+    },
+    {
+      "number": "04",
+      "title": "Souveraineté numérique",
+      "description": "Privilégier les logiciels libres, les standards ouverts et la maîtrise locale des infrastructures et des données publiques."
+    }
+  ],
+  "ctaSection": {
+    "title": "Un projet d'intérêt public ou envie de contribuer ?",
+    "subtitle": "Échangeons directement autour de vos besoins de modernisation numérique ou de votre souhait de rejoindre les travaux du collectif.",
+    "ctaLabel": "Nous contacter",
+    "ctaHref": "/contact"
+  }
+}

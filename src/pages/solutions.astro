@@ -1,0 +1,135 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import solutionsData from '../data/pages/solutions.json';
+
+const b = (field: string) => `src/data/pages/solutions.json::${field}`;
+
+const counts = {
+  all: solutionsData.items.length,
+  production: solutionsData.items.filter((i) => i.status === 'production').length,
+  realisation: solutionsData.items.filter((i) => i.status === 'realisation').length,
+  roadmap: solutionsData.items.filter((i) => i.status === 'roadmap').length
+};
+
+const badgeClass = (status: string) => {
+  if (status === 'production') return 'portal-badge portal-badge-prod';
+  if (status === 'realisation') return 'portal-badge portal-badge-realisation';
+  return 'portal-badge portal-badge-roadmap';
+};
+---
+
+<PortalLayout title="Solutions & Feuille de route — MaliHub">
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-3xl mb-10">
+        <div class="portal-tricolor-bar mb-5" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p
+          class="portal-eyebrow mb-2"
+          data-cms-bind={b('header.eyebrow')}
+        >
+          {solutionsData.header.eyebrow}
+        </p>
+        <h1
+          class="text-3xl sm:text-4xl font-extrabold text-[var(--portal-text)] mb-4"
+          data-cms-bind={b('header.title')}
+        >
+          {solutionsData.header.title}
+        </h1>
+        <p
+          class="text-base text-[var(--portal-text-muted)] leading-relaxed"
+          data-cms-bind={b('header.subtitle')}
+        >
+          {solutionsData.header.subtitle}
+        </p>
+      </div>
+
+      <div
+        class="flex flex-wrap gap-2.5 mb-8"
+        role="group"
+        aria-label="Filtrer les solutions par statut"
+      >
+        <button type="button" class="portal-filter-btn" data-filter="all" aria-pressed="true">
+          Tous ({counts.all})
+        </button>
+        <button type="button" class="portal-filter-btn" data-filter="production" aria-pressed="false">
+          En production ({counts.production})
+        </button>
+        <button type="button" class="portal-filter-btn" data-filter="realisation" aria-pressed="false">
+          Réalisations ({counts.realisation})
+        </button>
+        <button type="button" class="portal-filter-btn" data-filter="roadmap" aria-pressed="false">
+          À venir ({counts.roadmap})
+        </button>
+      </div>
+
+      <div id="solutions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {solutionsData.items.map((item, index) => (
+          <article
+            id={item.id}
+            data-status={item.status}
+            class="portal-card flex flex-col justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class={badgeClass(item.status)}>{item.statusLabel}</span>
+                <span class="text-xs font-medium text-[var(--portal-text-muted)]">
+                  {item.category}
+                </span>
+              </div>
+              <h2
+                class="text-lg font-bold text-[var(--portal-text)] mb-2"
+                data-cms-bind={b(`items.${index}.name`)}
+              >
+                {item.name}
+              </h2>
+              <p
+                class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                data-cms-bind={b(`items.${index}.description`)}
+              >
+                {item.description}
+              </p>
+            </div>
+            <div>
+              {item.url ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="portal-link"
+                >
+                  <span>Accéder au service</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span class="text-xs font-medium text-[var(--portal-text-muted)]">
+                  {item.status === 'realisation' ? 'Modèle réplicable sur demande' : 'Chantier planifié'}
+                </span>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</PortalLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#solutions-grid [data-status]');
+  function applyFilter(filter: string) {
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.filter === filter ? 'true' : 'false');
+    });
+    cards.forEach((card) => {
+      const visible = filter === 'all' || card.dataset.status === filter;
+      card.style.display = visible ? '' : 'none';
+    });
+  }
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter || 'all');
+    });
+  });
+</script>

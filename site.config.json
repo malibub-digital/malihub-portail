@@ -1,0 +1,55 @@
+{
+  "title": "MaliHub",
+  "tagline": "Collectif de travail de Maliens organisés pour aider les services d'intérêt public",
+  "description": "Portail officiel de MaliHub : services numériques d'intérêt public, briques souveraines open source, réalisations et feuille de route pour la modernisation de l'administration au Mali.",
+  "institution": "MALIHUB — SERVICES D'INTÉRÊT PUBLIC",
+  "logoUrl": "/images/logo-malihub.svg",
+  "contact": {
+    "email": "contact@malihub.digital",
+    "phone": "",
+    "address": "Bamako, Mali"
+  },
+  "navigation": {
+    "links": [
+      { "label": "Accueil", "href": "/" },
+      { "label": "Solutions & Feuille de route", "href": "/solutions" },
+      { "label": "À propos", "href": "/a-propos" },
+      { "label": "Contact", "href": "/contact" }
+    ]
+  },
+  "footerLinks": [
+    {
+      "colTitle": "Services en production",
+      "links": [
+        { "label": "DSML — Design System Mali", "href": "https://dsml.malihub.digital" },
+        { "label": "Sites Faciles", "href": "https://sites.malihub.digital" },
+        { "label": "Formulaires Faciles", "href": "https://formulaires.malihub.digital" },
+        { "label": "Mali Connecte", "href": "https://connect.malihub.digital" },
+        { "label": "Mali Job", "href": "https://job.malihub.digital" }
+      ]
+    },
+    {
+      "colTitle": "Le collectif",
+      "links": [
+        { "label": "À propos de MaliHub", "href": "/a-propos" },
+        { "label": "Solutions & Feuille de route", "href": "/solutions" },
+        { "label": "Contact", "href": "/contact" }
+      ]
+    },
+    {
+      "colTitle": "Informations légales",
+      "links": [
+        { "label": "Mentions légales", "href": "/mentions-legales" },
+        { "label": "Accessibilité", "href": "/accessibilite" },
+        { "label": "Administration CMS", "href": "/admin" }
+      ]
+    }
+  ],
+  "emergencyNotice": {
+    "enabled": false,
+    "type": "info",
+    "message": "",
+    "ctaLabel": "",
+    "ctaHref": ""
+  }
+}

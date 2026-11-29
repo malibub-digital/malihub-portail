@@ -1,0 +1,111 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import contactData from '../data/pages/contact.json';
+
+const b = (field: string) => `src/data/pages/contact.json::${field}`;
+---
+
+<PortalLayout title="Contact — MaliHub">
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-2xl">
+        <div class="portal-tricolor-bar mb-5" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p
+          class="portal-eyebrow mb-2"
+          data-cms-bind={b('header.eyebrow')}
+        >
+          {contactData.header.eyebrow}
+        </p>
+        <h1
+          class="text-3xl sm:text-4xl font-extrabold text-[var(--portal-text)] mb-4"
+          data-cms-bind={b('header.title')}
+        >
+          {contactData.header.title}
+        </h1>
+        <p
+          class="text-base text-[var(--portal-text-muted)] leading-relaxed mb-8"
+          data-cms-bind={b('header.subtitle')}
+        >
+          {contactData.header.subtitle}
+        </p>
+
+        <div class="portal-card mb-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--portal-text-muted)] mb-2">
+            Adresse e-mail de contact
+          </p>
+          <p
+            class="text-xl sm:text-2xl font-bold text-[var(--portal-text)] mb-5 break-all"
+            data-cms-bind={b('email')}
+          >
+            {contactData.email}
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={`mailto:${contactData.email}`}
+              class="portal-btn-primary"
+            >
+              Écrire un e-mail
+            </a>
+            <button
+              type="button"
+              id="copy-email-btn"
+              data-email={contactData.email}
+              class="portal-btn-secondary"
+            >
+              Copier l'adresse
+            </button>
+          </div>
+          <p
+            id="copy-feedback"
+            class="text-xs font-medium text-[var(--portal-green-text)] mt-3 hidden"
+            role="status"
+            aria-live="polite"
+          >
+            Adresse copiée dans le presse-papiers.
+          </p>
+          <p
+            class="text-xs text-[var(--portal-text-muted)] mt-4"
+            data-cms-bind={b('responseNote')}
+          >
+            {contactData.responseNote}
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-[var(--portal-text)] mb-3">
+            Exemples de sujets d'échange
+          </h2>
+          <ul class="space-y-2 text-sm text-[var(--portal-text-muted)] list-disc pl-5">
+            {contactData.topics.map((topic, index) => (
+              <li data-cms-bind={b(`topics.${index}`)}>{topic}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</PortalLayout>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+  const feedback = document.getElementById('copy-feedback');
+  const defaultLabel = copyBtn?.textContent?.trim() || "Copier l'adresse";
+  let resetTimer: ReturnType<typeof setTimeout> | undefined;
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email || 'contact@malihub.digital';
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = 'Adresse copiée ✓';
+      feedback?.classList.remove('hidden');
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBtn.textContent = defaultLabel;
+        feedback?.classList.add('hidden');
+      }, 2500);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>

@@ -1,0 +1,48 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import siteConfig from '../../site.config.json';
+---
+
+<PortalLayout title="Mentions légales — MaliHub">
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-3xl space-y-8">
+        <div>
+          <div class="portal-tricolor-bar mb-5" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--portal-text)] mb-3">
+            Mentions légales
+          </h1>
+          <p class="text-sm text-[var(--portal-text-muted)]">
+            Informations relatives à l'édition et à l'hébergement du portail {siteConfig.title}.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--portal-text)]">Éditeur</h2>
+          <p class="text-sm text-[var(--portal-text-muted)] leading-relaxed">
+            Ce portail est édité par <strong>MaliHub</strong>, collectif de travail de Maliens organisés pour aider les services d'intérêt public.
+          </p>
+          <p class="text-sm text-[var(--portal-text-muted)]">
+            Contact : <a href={`mailto:${siteConfig.contact.email}`} class="text-mali-green hover:underline">{siteConfig.contact.email}</a>
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--portal-text)]">Code source et licences</h2>
+          <p class="text-sm text-[var(--portal-text-muted)] leading-relaxed">
+            Les briques techniques développées par MaliHub (DSML, Sites Faciles, Formulaires Faciles) reposent sur des standards ouverts et des licences open source afin de favoriser leur réutilisation par les services d'intérêt public.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--portal-text)]">Données personnelles</h2>
+          <p class="text-sm text-[var(--portal-text-muted)] leading-relaxed">
+            Ce portail vitrine ne collecte aucune donnée personnelle à des fins commerciales et n'utilise pas de traceurs publicitaires. Les échanges par courrier électronique à l'adresse {siteConfig.contact.email} sont uniquement utilisés pour répondre à vos demandes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</PortalLayout>

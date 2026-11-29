@@ -1,0 +1,42 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import siteConfig from '../../site.config.json';
+---
+
+<PortalLayout title="Accessibilité — MaliHub">
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-3xl space-y-8">
+        <div>
+          <div class="portal-tricolor-bar mb-5" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--portal-text)] mb-3">
+            Déclaration d'accessibilité
+          </h1>
+          <p class="text-sm text-[var(--portal-text-muted)]">
+            MaliHub s'engage à rendre ses services numériques accessibles au plus grand nombre.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--portal-text)]">Démarche qualité et DSML</h2>
+          <p class="text-sm text-[var(--portal-text-muted)] leading-relaxed">
+            Ce portail est conçu avec le Design System Mali (DSML) et Sites Faciles, en veillant au contraste des couleurs, à la navigation au clavier, à la hiérarchie sémantique des titres et à la lisibilité sur mobile comme sur ordinateur, y compris en mode sombre.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--portal-text)]">Signaler un défaut d'accessibilité</h2>
+          <p class="text-sm text-[var(--portal-text-muted)] leading-relaxed">
+            Si vous rencontrez une difficulté d'accès à un contenu ou à une fonctionnalité de ce site, vous pouvez nous écrire à{' '}
+            <a href={`mailto:${siteConfig.contact.email}`} class="text-mali-green hover:underline">
+              {siteConfig.contact.email}
+            </a>{' '}
+            afin que nous puissions y remédier rapidement.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</PortalLayout>

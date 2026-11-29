@@ -1,0 +1,15 @@
+{
+  "header": {
+    "eyebrow": "Contact",
+    "title": "Entrer en contact avec MaliHub",
+    "subtitle": "Vous représentez un service d'intérêt public, une collectivité, une institution ou vous souhaitez contribuer aux travaux du collectif ? Écrivez-nous directement par e-mail."
+  },
+  "email": "contact@malihub.digital",
+  "responseNote": "Nous lisons chaque message avec attention et répondons dans les meilleurs délais.",
+  "topics": [
+    "Présenter un besoin de modernisation numérique pour un service d'intérêt public",
+    "Déployer un portail avec Sites Faciles ou une démarche avec Formulaires Faciles",
+    "Rejoindre le collectif en tant que développeur, designer ou expert métier",
+    "Proposer un partenariat technique ou institutionnel"
+  ]
+}

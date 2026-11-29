@@ -1,0 +1,240 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import homeData from '../data/pages/home.json';
+
+const b = (field: string) => `src/data/pages/home.json::${field}`;
+---
+
+<PortalLayout title="MaliHub — Collectif numérique d'intérêt public">
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-3xl">
+        <div class="portal-tricolor-bar mb-5" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p
+          class="portal-eyebrow mb-3"
+          data-cms-bind={b('hero.eyebrow')}
+        >
+          {homeData.hero.eyebrow}
+        </p>
+        <h1
+          class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--portal-text)] leading-tight mb-5"
+          data-cms-bind={b('hero.title')}
+        >
+          {homeData.hero.title}
+        </h1>
+        <p
+          class="text-base sm:text-lg text-[var(--portal-text-muted)] leading-relaxed mb-8"
+          data-cms-bind={b('hero.subtitle')}
+        >
+          {homeData.hero.subtitle}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={homeData.hero.primaryCtaHref}
+            class="portal-btn-primary"
+            data-cms-bind={b('hero.primaryCtaLabel')}
+          >
+            {homeData.hero.primaryCtaLabel}
+          </a>
+          <a
+            href={homeData.hero.secondaryCtaHref}
+            class="portal-btn-secondary"
+            data-cms-bind={b('hero.secondaryCtaLabel')}
+          >
+            {homeData.hero.secondaryCtaLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section portal-section-alt">
+    <div class="portal-container">
+      <div class="max-w-2xl mb-10">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-3"
+          data-cms-bind={b('productionSection.title')}
+        >
+          {homeData.productionSection.title}
+        </h2>
+        <p
+          class="text-[var(--portal-text-muted)]"
+          data-cms-bind={b('productionSection.subtitle')}
+        >
+          {homeData.productionSection.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {homeData.productionServices.map((service, index) => (
+          <article class="portal-card flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="portal-badge portal-badge-prod">En production</span>
+                <span class="text-xs font-medium text-[var(--portal-text-muted)]">
+                  {service.tag}
+                </span>
+              </div>
+              <h3
+                class="text-lg font-bold text-[var(--portal-text)] mb-2"
+                data-cms-bind={b(`productionServices.${index}.name`)}
+              >
+                {service.name}
+              </h3>
+              <p
+                class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                data-cms-bind={b(`productionServices.${index}.description`)}
+              >
+                {service.description}
+              </p>
+            </div>
+            <div>
+              <a
+                href={service.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portal-link"
+              >
+                <span>{service.ctaLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-2xl mb-10">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-3"
+          data-cms-bind={b('realisationsSection.title')}
+        >
+          {homeData.realisationsSection.title}
+        </h2>
+        <p
+          class="text-[var(--portal-text-muted)]"
+          data-cms-bind={b('realisationsSection.subtitle')}
+        >
+          {homeData.realisationsSection.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {homeData.realisations.map((item, index) => {
+          const isExternal = item.url.startsWith('http');
+          return (
+            <article class="portal-card flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="portal-badge portal-badge-realisation">Réalisation</span>
+                  <span class="text-xs font-medium text-[var(--portal-text-muted)]">
+                    {item.tag}
+                  </span>
+                </div>
+                <h3
+                  class="text-lg font-bold text-[var(--portal-text)] mb-2"
+                  data-cms-bind={b(`realisations.${index}.name`)}
+                >
+                  {item.name}
+                </h3>
+                <p
+                  class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                  data-cms-bind={b(`realisations.${index}.description`)}
+                >
+                  {item.description}
+                </p>
+              </div>
+              <div>
+                <a
+                  href={item.url}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--portal-accent)] hover:underline"
+                >
+                  <span>{item.ctaLabel}</span>
+                  <span aria-hidden="true">{isExternal ? '↗' : '→'}</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section portal-section-alt">
+    <div class="portal-container">
+      <div class="max-w-2xl mb-10">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-3"
+          data-cms-bind={b('domainsSection.title')}
+        >
+          {homeData.domainsSection.title}
+        </h2>
+        <p
+          class="text-[var(--portal-text-muted)]"
+          data-cms-bind={b('domainsSection.subtitle')}
+        >
+          {homeData.domainsSection.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {homeData.domains.map((domain, index) => (
+          <div class="portal-card">
+            <span class="text-xs font-bold text-[var(--portal-green-text)] tracking-wider">
+              {domain.number}
+            </span>
+            <h3
+              class="text-base font-bold text-[var(--portal-text)] mt-2 mb-2"
+              data-cms-bind={b(`domains.${index}.title`)}
+            >
+              {domain.title}
+            </h3>
+            <p
+              class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+              data-cms-bind={b(`domains.${index}.description`)}
+            >
+              {domain.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="portal-card flex flex-col md:flex-row md:items-center md:justify-between gap-6 p-8">
+        <div class="max-w-2xl">
+          <h2
+            class="text-xl sm:text-2xl font-bold text-[var(--portal-text)] mb-2"
+            data-cms-bind={b('ctaSection.title')}
+          >
+            {homeData.ctaSection.title}
+          </h2>
+          <p
+            class="text-sm sm:text-base text-[var(--portal-text-muted)]"
+            data-cms-bind={b('ctaSection.subtitle')}
+          >
+            {homeData.ctaSection.subtitle}
+          </p>
+        </div>
+        <div class="shrink-0">
+          <a
+            href={homeData.ctaSection.ctaHref}
+            class="portal-btn-primary"
+            data-cms-bind={b('ctaSection.ctaLabel')}
+          >
+            {homeData.ctaSection.ctaLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PortalLayout>

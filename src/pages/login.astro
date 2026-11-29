@@ -1,0 +1,119 @@
+---
+export const prerender = false;
+
+import PortalLayout from '../layouts/PortalLayout.astro';
+import siteConfig from '../../site.config.json';
+import { hashSha256 } from '@malihub/sites-core/utils/auth.js';
+
+const rawSecret =
+  import.meta.env.CMS_ADMIN_SECRET ||
+  process.env.CMS_ADMIN_SECRET ||
+  'admin123';
+const hashedSecret = await hashSha256(rawSecret);
+---
+
+<PortalLayout title={`Administration — ${siteConfig.title}`}>
+  <div class="py-12 md:py-16 min-h-[65vh] flex items-center justify-center">
+    <div class="w-full max-w-[420px] mx-auto px-4">
+      <div class="portal-card p-6 md:p-8">
+        <div class="text-center mb-6">
+          <h1 class="text-xl font-bold text-[var(--portal-text)]">
+            Administration CMS
+          </h1>
+          <p class="text-xs text-[var(--portal-text-muted)] mt-1">
+            Accès réservé à l'édition des contenus du portail
+          </p>
+        </div>
+
+        <form id="admin-login-form" data-secret={hashedSecret} class="space-y-4">
+          <div>
+            <label
+              for="admin-password"
+              class="block text-xs font-medium text-[var(--portal-text)] mb-1"
+            >
+              Mot de passe
+            </label>
+            <input
+              type="password"
+              id="admin-password"
+              name="password"
+              required
+              placeholder="••••••••••••"
+              class="ml-input text-xs w-full"
+            />
+            <p
+              id="admin-login-error"
+              class="hidden text-xs text-red-600 mt-1 font-medium"
+            >
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            id="admin-login-submit"
+            class="w-full py-2.5 bg-mali-green hover:opacity-95 text-white font-semibold rounded-xl text-xs transition-opacity cursor-pointer"
+          >
+            Se connecter
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</PortalLayout>
+
+<script>
+  import {
+    hashSha256,
+    setAdminCookieToken,
+    checkAdminRateLimit,
+    recordAdminFailedAttempt,
+    resetAdminAttempts
+  } from '@malihub/sites-core/utils/auth.js';
+
+  const form = document.getElementById('admin-login-form') as HTMLFormElement | null;
+  const input = document.getElementById('admin-password') as HTMLInputElement | null;
+  const errorMsg = document.getElementById('admin-login-error');
+  const submitBtn = document.getElementById('admin-login-submit') as HTMLButtonElement | null;
+
+  async function updateRateLimitUI() {
+    const status = await checkAdminRateLimit();
+    if (!status.allowed) {
+      if (input) input.disabled = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (errorMsg) {
+        errorMsg.textContent = `Trop d'essais. Compte verrouillé pendant ${status.retryAfterSeconds} seconde(s).`;
+        errorMsg.classList.remove('hidden');
+      }
+    }
+  }
+
+  updateRateLimitUI();
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const limitStatus = await checkAdminRateLimit();
+    if (!limitStatus.allowed) {
+      updateRateLimitUI();
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    const expectedHash = form.getAttribute('data-secret') || '';
+    const entered = (input?.value || '').trim();
+    const enteredHash = await hashSha256(entered);
+    if (expectedHash && enteredHash !== expectedHash) {
+      const failStatus = await recordAdminFailedAttempt();
+      if (submitBtn) submitBtn.disabled = false;
+      if (!failStatus.allowed) {
+        updateRateLimitUI();
+      } else if (errorMsg) {
+        errorMsg.textContent = 'Mot de passe incorrect. Veuillez réessayer.';
+        errorMsg.classList.remove('hidden');
+      }
+      return;
+    }
+    await resetAdminAttempts();
+    setAdminCookieToken(enteredHash || 'authenticated');
+    window.location.href = '/';
+  });
+</script>

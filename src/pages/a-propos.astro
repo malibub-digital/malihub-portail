@@ -1,0 +1,174 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import aboutData from '../data/pages/about.json';
+
+const b = (field: string) => `src/data/pages/about.json::${field}`;
+---
+
+<PortalLayout title="À propos — MaliHub">
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-3xl">
+        <div class="portal-tricolor-bar mb-5" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p
+          class="portal-eyebrow mb-2"
+          data-cms-bind={b('header.eyebrow')}
+        >
+          {aboutData.header.eyebrow}
+        </p>
+        <h1
+          class="text-3xl sm:text-4xl font-extrabold text-[var(--portal-text)] mb-4"
+          data-cms-bind={b('header.title')}
+        >
+          {aboutData.header.title}
+        </h1>
+        <p
+          class="text-base sm:text-lg text-[var(--portal-text-muted)] leading-relaxed"
+          data-cms-bind={b('header.subtitle')}
+        >
+          {aboutData.header.subtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section portal-section-alt">
+    <div class="portal-container">
+      <div class="max-w-3xl">
+        <h2
+          class="text-2xl font-bold text-[var(--portal-text)] mb-3"
+          data-cms-bind={b('mission.title')}
+        >
+          {aboutData.mission.title}
+        </h2>
+        <p
+          class="text-base text-[var(--portal-text-muted)] leading-relaxed"
+          data-cms-bind={b('mission.body')}
+        >
+          {aboutData.mission.body}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-2xl mb-10">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-2"
+          data-cms-bind={b('methodology.title')}
+        >
+          {aboutData.methodology.title}
+        </h2>
+        <p
+          class="text-[var(--portal-text-muted)]"
+          data-cms-bind={b('methodology.subtitle')}
+        >
+          {aboutData.methodology.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {aboutData.methodology.steps.map((step, index) => (
+          <div class="portal-card">
+            <span class="text-xs font-bold text-[var(--portal-green-text)] tracking-wider">{step.number}</span>
+            <h3
+              class="text-lg font-bold text-[var(--portal-text)] mt-2 mb-2"
+              data-cms-bind={b(`methodology.steps.${index}.title`)}
+            >
+              {step.title}
+            </h3>
+            <p
+              class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+              data-cms-bind={b(`methodology.steps.${index}.description`)}
+            >
+              {step.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section portal-section-alt">
+    <div class="portal-container">
+      <h2
+        class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-8"
+        data-cms-bind={b('principles.title')}
+      >
+        {aboutData.principles.title}
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {aboutData.principles.items.map((principle, index) => (
+          <div class="portal-card">
+            <h3
+              class="text-lg font-bold text-[var(--portal-text)] mb-2"
+              data-cms-bind={b(`principles.items.${index}.title`)}
+            >
+              {principle.title}
+            </h3>
+            <p
+              class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+              data-cms-bind={b(`principles.items.${index}.description`)}
+            >
+              {principle.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section">
+    <div class="portal-container space-y-12">
+      <div class="max-w-3xl">
+        <h2
+          class="text-2xl font-bold text-[var(--portal-text)] mb-3"
+          data-cms-bind={b('actors.title')}
+        >
+          {aboutData.actors.title}
+        </h2>
+        <p
+          class="text-base text-[var(--portal-text-muted)] leading-relaxed"
+          data-cms-bind={b('actors.body')}
+        >
+          {aboutData.actors.body}
+        </p>
+      </div>
+
+      <div>
+        <div class="max-w-2xl mb-6">
+          <h2
+            class="text-2xl font-bold text-[var(--portal-text)] mb-2"
+            data-cms-bind={b('inspirations.title')}
+          >
+            {aboutData.inspirations.title}
+          </h2>
+          <p
+            class="text-[var(--portal-text-muted)]"
+            data-cms-bind={b('inspirations.subtitle')}
+          >
+            {aboutData.inspirations.subtitle}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {aboutData.inspirations.items.map((item) => (
+            <div class="portal-card">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-bold text-[var(--portal-text)]">{item.name}</h3>
+                <span class="text-xs font-medium text-[var(--portal-text-muted)]">{item.country}</span>
+              </div>
+              <p class="text-sm text-[var(--portal-text-muted)] leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</PortalLayout>
