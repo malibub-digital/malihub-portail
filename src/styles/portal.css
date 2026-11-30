@@ -1,8 +1,8 @@
 :root {
-  --portal-canvas: var(--ml-color-neutral-0, #FDFCFA);
+  --portal-canvas: #FFFFFF;
   --portal-surface: #FFFFFF;
-  --portal-surface-alt: var(--ml-color-neutral-50, #F8F6F1);
-  --portal-surface-sand: var(--ml-color-sand-50, #FAF8F5);
+  --portal-surface-alt: #F3EEE3;
+  --portal-surface-sand: #EFE9DC;
   --portal-surface-elevated: #FFFFFF;
   --portal-border: var(--ml-color-neutral-200, #E8E4DA);
   --portal-border-strong: var(--ml-color-neutral-300, #DDD9CF);
@@ -21,47 +21,47 @@
   --portal-indigo-soft: var(--ml-color-indigo-50, #EEF2FF);
   --portal-terra: var(--ml-color-terra-500, #C25E25);
   --portal-terra-soft: var(--ml-color-terra-50, #FAF4F0);
-  --portal-shadow-card: 0 2px 10px rgba(26, 26, 22, 0.04), 0 1px 2px rgba(26, 26, 22, 0.03);
+  --portal-shadow-card: 0 2px 10px rgba(26, 26, 22, 0.05), 0 1px 2px rgba(26, 26, 22, 0.03);
   --portal-shadow-hover: 0 16px 32px -12px rgba(11, 122, 47, 0.14), 0 4px 12px -4px rgba(26, 26, 22, 0.06);
   --portal-hero-bg:
-    radial-gradient(ellipse 75% 65% at 88% 8%, rgba(245, 197, 24, 0.14) 0%, transparent 58%),
-    radial-gradient(ellipse 65% 60% at 12% 18%, rgba(11, 122, 47, 0.10) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 55% at 70% 95%, rgba(27, 122, 148, 0.08) 0%, transparent 60%),
-    linear-gradient(180deg, #FBF8F1 0%, #FDFCFA 100%);
+    radial-gradient(ellipse 75% 65% at 88% 8%, rgba(245, 197, 24, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 60% at 12% 18%, rgba(11, 122, 47, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 55% at 70% 95%, rgba(27, 122, 148, 0.07) 0%, transparent 60%),
+    linear-gradient(180deg, #FBF8F1 0%, #FFFFFF 100%);
 }
 
 html[data-theme="dark"],
 :root[data-theme="dark"],
 .dark {
-  --portal-canvas: var(--ml-bg-canvas, #0C120E);
-  --portal-surface: var(--ml-bg-surface, #141E17);
-  --portal-surface-alt: var(--ml-bg-surface-subtle, #101813);
-  --portal-surface-sand: #121C15;
-  --portal-surface-elevated: var(--ml-bg-surface-elevated, #1B2920);
-  --portal-border: rgba(255, 255, 255, 0.10);
-  --portal-border-strong: rgba(255, 255, 255, 0.18);
+  --portal-canvas: #0B110D;
+  --portal-surface: #16221A;
+  --portal-surface-alt: #131F18;
+  --portal-surface-sand: #17251D;
+  --portal-surface-elevated: #1D2D23;
+  --portal-border: rgba(255, 255, 255, 0.11);
+  --portal-border-strong: rgba(255, 255, 255, 0.20);
   --portal-text: #F8FAF8;
   --portal-text-muted: #A9B8AE;
   --portal-green: #10B981;
   --portal-green-hover: #059669;
-  --portal-green-soft: rgba(16, 185, 129, 0.14);
+  --portal-green-soft: rgba(16, 185, 129, 0.15);
   --portal-green-text: #34D399;
   --portal-accent: #38BDF8;
-  --portal-accent-soft: rgba(56, 189, 248, 0.14);
+  --portal-accent-soft: rgba(56, 189, 248, 0.15);
   --portal-gold: #F5C518;
-  --portal-gold-soft: rgba(245, 197, 24, 0.14);
+  --portal-gold-soft: rgba(245, 197, 24, 0.15);
   --portal-gold-text: #FCD34D;
   --portal-indigo: #818CF8;
-  --portal-indigo-soft: rgba(129, 140, 248, 0.15);
+  --portal-indigo-soft: rgba(129, 140, 248, 0.16);
   --portal-terra: #FB923C;
-  --portal-terra-soft: rgba(251, 146, 60, 0.14);
-  --portal-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
-  --portal-shadow-hover: 0 18px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(52, 211, 153, 0.25);
+  --portal-terra-soft: rgba(251, 146, 60, 0.15);
+  --portal-shadow-card: 0 2px 14px rgba(0, 0, 0, 0.38);
+  --portal-shadow-hover: 0 18px 36px -12px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(52, 211, 153, 0.28);
   --portal-hero-bg:
-    radial-gradient(ellipse 70% 60% at 88% 12%, rgba(245, 197, 24, 0.09) 0%, transparent 55%),
-    radial-gradient(ellipse 65% 60% at 14% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 58%),
-    radial-gradient(ellipse 55% 55% at 72% 95%, rgba(56, 189, 248, 0.09) 0%, transparent 60%),
-    linear-gradient(180deg, #101A14 0%, #0C120E 100%);
+    radial-gradient(ellipse 70% 60% at 88% 12%, rgba(245, 197, 24, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 60% at 14% 20%, rgba(16, 185, 129, 0.17) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 55% at 72% 95%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #090F0B 0%, #0B110D 100%);
 }
 
 body.ml-body {
