@@ -4,7 +4,8 @@ import node from '@astrojs/node';
 import gitCms from '@malihub/git-headless-cms-astro';
 
 export default defineConfig({
-  output: 'hybrid',
+  site: 'https://malihub.digital',
+  output: 'server',
   adapter: node({
     mode: 'standalone'
   }),
