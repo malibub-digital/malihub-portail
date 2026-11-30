@@ -1,12 +1,43 @@
 ---
 import PortalLayout from '../layouts/PortalLayout.astro';
+import DsmlPictogram from '../components/DsmlPictogram.astro';
 import homeData from '../data/pages/home.json';
 
 const b = (field: string) => `src/data/pages/home.json::${field}`;
+
+const productionPictos: Array<{ name: string; tone: 'green' | 'river' | 'gold' | 'indigo' | 'terra' }> = [
+  { name: 'leisure/paint', tone: 'green' },
+  { name: 'digital/application', tone: 'river' },
+  { name: 'document/document-signature', tone: 'gold' },
+  { name: 'system/padlock', tone: 'indigo' }
+];
+
+const realisationPictos: Array<{ name: string; tone: 'green' | 'river' | 'gold' | 'indigo' | 'terra' }> = [
+  { name: 'buildings/companie', tone: 'river' },
+  { name: 'document/passport', tone: 'green' }
+];
+
+const domainPictos: Array<{ name: string; tone: 'green' | 'river' | 'gold' | 'indigo' | 'terra' }> = [
+  { name: 'digital/coding', tone: 'green' },
+  { name: 'buildings/city-hall', tone: 'river' },
+  { name: 'digital/innovation', tone: 'gold' },
+  { name: 'digital/ecosystem', tone: 'indigo' }
+];
+
+const sectorPictos: Array<{ name: string; tone: 'green' | 'river' | 'gold' | 'indigo' | 'terra' }> = [
+  { name: 'environment/leaf', tone: 'green' },
+  { name: 'buildings/city-hall', tone: 'river' },
+  { name: 'digital/internet', tone: 'indigo' },
+  { name: 'buildings/school', tone: 'gold' },
+  { name: 'health/health', tone: 'green' },
+  { name: 'environment/tree', tone: 'terra' },
+  { name: 'institutions/money', tone: 'gold' },
+  { name: 'environment/human-cooperation', tone: 'river' }
+];
 ---
 
 <PortalLayout title="MaliHub — Collectif numérique d'intérêt public">
-  <section class="portal-section">
+  <section class="portal-hero">
     <div class="portal-container">
       <div class="max-w-3xl">
         <div class="portal-tricolor-bar mb-5" aria-hidden="true">
@@ -68,41 +99,49 @@ const b = (field: string) => `src/data/pages/home.json::${field}`;
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {homeData.productionServices.map((service, index) => (
-          <article class="portal-card flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="portal-badge portal-badge-prod">En production</span>
-                <span class="text-xs font-medium text-[var(--portal-text-muted)]">
-                  {service.tag}
-                </span>
+        {homeData.productionServices.map((service, index) => {
+          const picto = productionPictos[index % productionPictos.length];
+          return (
+            <article class="portal-card flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-4">
+                  <div class={`portal-picto-frame portal-picto-frame--${picto.tone}`}>
+                    <DsmlPictogram name={picto.name} size={40} tone={picto.tone} />
+                  </div>
+                  <div class="flex flex-col items-end gap-1.5">
+                    <span class="portal-badge portal-badge-prod">En production</span>
+                    <span class="text-xs font-medium text-[var(--portal-text-muted)]">
+                      {service.tag}
+                    </span>
+                  </div>
+                </div>
+                <h3
+                  class="text-lg font-bold text-[var(--portal-text)] mb-2"
+                  data-cms-bind={b(`productionServices.${index}.name`)}
+                >
+                  {service.name}
+                </h3>
+                <p
+                  class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                  data-cms-bind={b(`productionServices.${index}.description`)}
+                >
+                  {service.description}
+                </p>
               </div>
-              <h3
-                class="text-lg font-bold text-[var(--portal-text)] mb-2"
-                data-cms-bind={b(`productionServices.${index}.name`)}
-              >
-                {service.name}
-              </h3>
-              <p
-                class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
-                data-cms-bind={b(`productionServices.${index}.description`)}
-              >
-                {service.description}
-              </p>
-            </div>
-            <div>
-              <a
-                href={service.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="portal-link"
-              >
-                <span>{service.ctaLabel}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        ))}
+              <div>
+                <a
+                  href={service.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="portal-link"
+                >
+                  <span>{service.ctaLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -127,14 +166,20 @@ const b = (field: string) => `src/data/pages/home.json::${field}`;
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {homeData.realisations.map((item, index) => {
           const isExternal = item.url.startsWith('http');
+          const picto = realisationPictos[index % realisationPictos.length];
           return (
-            <article class="portal-card flex flex-col justify-between gap-4">
+            <article class="portal-card portal-card-river flex flex-col justify-between gap-5">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="portal-badge portal-badge-realisation">Réalisation</span>
-                  <span class="text-xs font-medium text-[var(--portal-text-muted)]">
-                    {item.tag}
-                  </span>
+                <div class="flex items-start justify-between gap-4 mb-4">
+                  <div class={`portal-picto-frame portal-picto-frame--${picto.tone}`}>
+                    <DsmlPictogram name={picto.name} size={40} tone={picto.tone} />
+                  </div>
+                  <div class="flex flex-col items-end gap-1.5">
+                    <span class="portal-badge portal-badge-realisation">Réalisation</span>
+                    <span class="text-xs font-medium text-[var(--portal-text-muted)]">
+                      {item.tag}
+                    </span>
+                  </div>
                 </div>
                 <h3
                   class="text-lg font-bold text-[var(--portal-text)] mb-2"
@@ -154,7 +199,7 @@ const b = (field: string) => `src/data/pages/home.json::${field}`;
                   href={item.url}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
-                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--portal-accent)] hover:underline"
+                  class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--portal-accent)] hover:underline"
                 >
                   <span>{item.ctaLabel}</span>
                   <span aria-hidden="true">{isExternal ? '↗' : '→'}</span>
@@ -185,25 +230,31 @@ const b = (field: string) => `src/data/pages/home.json::${field}`;
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {homeData.domains.map((domain, index) => (
-          <div class="portal-card">
-            <span class="text-xs font-bold text-[var(--portal-green-text)] tracking-wider">
-              {domain.number}
-            </span>
-            <h3
-              class="text-base font-bold text-[var(--portal-text)] mt-2 mb-2"
-              data-cms-bind={b(`domains.${index}.title`)}
-            >
-              {domain.title}
-            </h3>
-            <p
-              class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
-              data-cms-bind={b(`domains.${index}.description`)}
-            >
-              {domain.description}
-            </p>
-          </div>
-        ))}
+        {homeData.domains.map((domain, index) => {
+          const picto = domainPictos[index % domainPictos.length];
+          return (
+            <div class="portal-card flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class={`portal-picto-frame portal-picto-frame--${picto.tone}`}>
+                  <DsmlPictogram name={picto.name} size={36} tone={picto.tone} />
+                </div>
+                <span class="portal-step-num">{domain.number}</span>
+              </div>
+              <h3
+                class="text-base font-bold text-[var(--portal-text)] mt-1"
+                data-cms-bind={b(`domains.${index}.title`)}
+              >
+                {domain.title}
+              </h3>
+              <p
+                class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                data-cms-bind={b(`domains.${index}.description`)}
+              >
+                {domain.description}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -226,38 +277,47 @@ const b = (field: string) => `src/data/pages/home.json::${field}`;
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {homeData.sectors.map((sector, index) => (
-          <div class="portal-card">
-            <h3
-              class="text-base font-bold text-[var(--portal-text)] mb-2"
-              data-cms-bind={b(`sectors.${index}.title`)}
-            >
-              {sector.title}
-            </h3>
-            <p
-              class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
-              data-cms-bind={b(`sectors.${index}.description`)}
-            >
-              {sector.description}
-            </p>
-          </div>
-        ))}
+        {homeData.sectors.map((sector, index) => {
+          const picto = sectorPictos[index % sectorPictos.length];
+          return (
+            <div class="portal-card flex flex-col gap-3">
+              <div class={`portal-picto-frame portal-picto-frame--${picto.tone}`}>
+                <DsmlPictogram name={picto.name} size={34} tone={picto.tone} />
+              </div>
+              <h3
+                class="text-base font-bold text-[var(--portal-text)]"
+                data-cms-bind={b(`sectors.${index}.title`)}
+              >
+                {sector.title}
+              </h3>
+              <p
+                class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                data-cms-bind={b(`sectors.${index}.description`)}
+              >
+                {sector.description}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>
 
   <section class="portal-section portal-section-alt">
     <div class="portal-container">
-      <div class="portal-card flex flex-col md:flex-row md:items-center md:justify-between gap-6 p-8">
+      <div class="portal-cta-banner flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="max-w-2xl">
+          <div class="portal-tricolor-bar mb-4" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
           <h2
-            class="text-xl sm:text-2xl font-bold text-[var(--portal-text)] mb-2"
+            class="text-xl sm:text-2xl font-bold mb-2"
             data-cms-bind={b('ctaSection.title')}
           >
             {homeData.ctaSection.title}
           </h2>
           <p
-            class="text-sm sm:text-base text-[var(--portal-text-muted)]"
+            class="text-sm sm:text-base"
             data-cms-bind={b('ctaSection.subtitle')}
           >
             {homeData.ctaSection.subtitle}
@@ -266,7 +326,7 @@ const b = (field: string) => `src/data/pages/home.json::${field}`;
         <div class="shrink-0">
           <a
             href={homeData.ctaSection.ctaHref}
-            class="portal-btn-primary"
+            class="portal-btn-gold"
             data-cms-bind={b('ctaSection.ctaLabel')}
           >
             {homeData.ctaSection.ctaLabel}

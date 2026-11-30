@@ -125,10 +125,13 @@
 }
 
 .ni-test-box {
-  background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+  background:
+    radial-gradient(ellipse 60% 80% at 92% 15%, rgba(245, 197, 24, 0.2) 0%, transparent 60%),
+    linear-gradient(135deg, #085020 0%, #0A3D1C 48%, #0F4858 100%);
   color: #ffffff;
   border-radius: 1.25rem;
   padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .ni-test-number {

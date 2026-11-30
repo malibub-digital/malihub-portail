@@ -1,5 +1,6 @@
 ---
 import PortalLayout from '../layouts/PortalLayout.astro';
+import DsmlPictogram from '../components/DsmlPictogram.astro';
 import solutionsData from '../data/pages/solutions.json';
 
 const b = (field: string) => `src/data/pages/solutions.json::${field}`;
@@ -16,12 +17,40 @@ const badgeClass = (status: string) => {
   if (status === 'realisation') return 'portal-badge portal-badge-realisation';
   return 'portal-badge portal-badge-roadmap';
 };
+
+const cardToneClass = (status: string) => {
+  if (status === 'realisation') return 'portal-card-river';
+  if (status === 'roadmap') return 'portal-card-gold';
+  return '';
+};
+
+const pictoById: Record<string, { name: string; tone: 'green' | 'river' | 'gold' | 'indigo' | 'terra' }> = {
+  'dsml': { name: 'leisure/paint', tone: 'green' },
+  'sites-faciles': { name: 'digital/application', tone: 'river' },
+  'formulaires-faciles': { name: 'document/document-signature', tone: 'gold' },
+  'mali-connecte': { name: 'system/padlock', tone: 'indigo' },
+  'mali-job': { name: 'buildings/companie', tone: 'river' },
+  'portail-consulaire': { name: 'document/passport', tone: 'green' },
+  'guichet-unique-numerique': { name: 'buildings/city-hall', tone: 'gold' },
+  'ia-agent-public': { name: 'digital/innovation', tone: 'indigo' },
+  'collecte-recettes': { name: 'institutions/money', tone: 'gold' },
+  'facturation-declaration': { name: 'document/tax-stamp', tone: 'terra' },
+  'dialogue-citoyen-intelligent': { name: 'system/language', tone: 'river' },
+  'cloud-souverain-regional': { name: 'digital/ecosystem', tone: 'indigo' }
+};
+
+const getPicto = (id: string, status: string) => {
+  if (pictoById[id]) return pictoById[id];
+  if (status === 'production') return { name: 'digital/coding', tone: 'green' as const };
+  if (status === 'realisation') return { name: 'digital/application', tone: 'river' as const };
+  return { name: 'digital/in-progress', tone: 'gold' as const };
+};
 ---
 
 <PortalLayout title="Solutions & Feuille de route — MaliHub">
-  <section class="portal-section">
+  <section class="portal-hero">
     <div class="portal-container">
-      <div class="max-w-3xl mb-10">
+      <div class="max-w-3xl">
         <div class="portal-tricolor-bar mb-5" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
@@ -44,7 +73,11 @@ const badgeClass = (status: string) => {
           {solutionsData.header.subtitle}
         </p>
       </div>
+    </div>
+  </section>
 
+  <section class="portal-section">
+    <div class="portal-container">
       <div
         class="flex flex-wrap gap-2.5 mb-8"
         role="group"
@@ -65,63 +98,74 @@ const badgeClass = (status: string) => {
       </div>
 
       <div id="solutions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {solutionsData.items.map((item, index) => (
-          <article
-            id={item.id}
-            data-status={item.status}
-            class="portal-card flex flex-col justify-between gap-4"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class={badgeClass(item.status)}>{item.statusLabel}</span>
-                <span class="text-xs font-medium text-[var(--portal-text-muted)]">
-                  {item.category}
-                </span>
-              </div>
-              <h2
-                class="text-lg font-bold text-[var(--portal-text)] mb-2"
-                data-cms-bind={b(`items.${index}.name`)}
-              >
-                {item.name}
-              </h2>
-              <p
-                class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
-                data-cms-bind={b(`items.${index}.description`)}
-              >
-                {item.description}
-              </p>
-            </div>
-            <div>
-              {item.url ? (
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="portal-link"
+        {solutionsData.items.map((item, index) => {
+          const picto = getPicto(item.id, item.status);
+          return (
+            <article
+              id={item.id}
+              data-status={item.status}
+              class={`portal-card ${cardToneClass(item.status)} flex flex-col justify-between gap-5`}
+            >
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <div class={`portal-picto-frame portal-picto-frame--${picto.tone}`}>
+                    <DsmlPictogram name={picto.name} size={36} tone={picto.tone} />
+                  </div>
+                  <div class="flex flex-col items-end gap-1.5">
+                    <span class={badgeClass(item.status)}>{item.statusLabel}</span>
+                    <span class="text-xs font-medium text-[var(--portal-text-muted)] text-right">
+                      {item.category}
+                    </span>
+                  </div>
+                </div>
+                <h2
+                  class="text-lg font-bold text-[var(--portal-text)] mb-2"
+                  data-cms-bind={b(`items.${index}.name`)}
                 >
-                  <span>Accéder au service</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <span class="text-xs font-medium text-[var(--portal-text-muted)]">
-                  {item.status === 'realisation' ? 'Modèle réplicable sur demande' : 'Chantier planifié'}
-                </span>
-              )}
-            </div>
-          </article>
-        ))}
+                  {item.name}
+                </h2>
+                <p
+                  class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                  data-cms-bind={b(`items.${index}.description`)}
+                >
+                  {item.description}
+                </p>
+              </div>
+              <div>
+                {item.url ? (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portal-link"
+                  >
+                    <span>Accéder au service</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span class="text-xs font-medium text-[var(--portal-text-muted)]">
+                    {item.status === 'realisation' ? 'Modèle réplicable sur demande' : 'Chantier planifié'}
+                  </span>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
 
-      <div class="portal-card mt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6 p-8">
+      <div class="portal-cta-banner mt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="max-w-2xl">
+          <div class="portal-tricolor-bar mb-4" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
           <h2
-            class="text-xl sm:text-2xl font-bold text-[var(--portal-text)] mb-2"
+            class="text-xl sm:text-2xl font-bold mb-2"
             data-cms-bind={b('proposeCta.title')}
           >
             {solutionsData.proposeCta.title}
           </h2>
           <p
-            class="text-sm sm:text-base text-[var(--portal-text-muted)]"
+            class="text-sm sm:text-base"
             data-cms-bind={b('proposeCta.subtitle')}
           >
             {solutionsData.proposeCta.subtitle}
@@ -130,7 +174,7 @@ const badgeClass = (status: string) => {
         <div class="flex flex-wrap gap-3 shrink-0">
           <a
             href={solutionsData.proposeCta.ctaHref}
-            class="portal-btn-primary"
+            class="portal-btn-gold"
             data-cms-bind={b('proposeCta.ctaLabel')}
           >
             {solutionsData.proposeCta.ctaLabel}

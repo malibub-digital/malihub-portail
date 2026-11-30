@@ -1,0 +1,42 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  name: string;
+  size?: number;
+  tone?: 'green' | 'river' | 'gold' | 'indigo' | 'terra';
+  class?: string;
+}
+
+const { name, size = 48, tone = 'green', class: className = '' } = Astro.props;
+
+const svgPath = path.resolve(
+  process.cwd(),
+  'node_modules/@malihub/dsml-core/assets/pictograms',
+  `${name}.svg`
+);
+
+let svgContent = '';
+try {
+  const raw = fs.readFileSync(svgPath, 'utf-8');
+  const uniqueSuffix = `${name.replace(/[^a-z0-9]/gi, '-')}-${Math.random().toString(36).slice(2, 7)}`;
+  svgContent = raw
+    .replace(/<style>[\s\S]*?<\/style>/gi, '')
+    .replace(/width="[^"]*"/i, `width="${size}"`)
+    .replace(/height="[^"]*"/i, `height="${size}"`)
+    .replace(/<svg\s/i, `<svg aria-hidden="true" focusable="false" class="dsml-picto-svg" `)
+    .replace(/id="([^"]+)"/g, `id="$1-${uniqueSuffix}"`)
+    .replace(/href="#([^"]+)"/g, `href="#$1-${uniqueSuffix}"`);
+} catch {
+  svgContent = '';
+}
+---
+
+{svgContent && (
+  <span
+    class={`dsml-picto dsml-picto--${tone} ${className}`.trim()}
+    style={`--picto-size: ${size}px;`}
+    set:html={svgContent}
+  />
+)}
