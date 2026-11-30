@@ -2,7 +2,13 @@
   "header": {
     "eyebrow": "Écosystème & Feuille de route",
     "title": "Solutions numériques & services à venir",
-    "subtitle": "Explorez les briques déjà en production, nos réalisations opérationnelles et les 12 chantiers structurants de notre feuille de route pour les services d'intérêt public."
+    "subtitle": "Explorez les briques déjà en production, nos réalisations opérationnelles et les 14 chantiers structurants de notre feuille de route pour les services d'intérêt public."
+  },
+  "proposeCta": {
+    "title": "Vous avez un besoin ou une idée de solution ?",
+    "subtitle": "Administration, collectivité, agent public ou citoyen : écrivez-nous directement pour nous partager un irritant de terrain ou proposer un chantier.",
+    "ctaLabel": "Proposer une solution par e-mail",
+    "ctaHref": "mailto:contact@malihub.digital?subject=Proposition%20de%20solution%20%E2%80%94%20MaliHub"
   },
   "items": [
     {
@@ -60,6 +66,15 @@
       "url": ""
     },
     {
+      "id": "guichet-unique-numerique",
+      "name": "Guichet unique numérique",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Service public",
+      "description": "Centralisation des démarches administratives pour les citoyens et les entreprises sur une plateforme unique, simple et accessible.",
+      "url": ""
+    },
+    {
       "id": "ia-agent-public",
       "name": "IA de l'agent public",
       "status": "roadmap",
@@ -111,6 +126,15 @@
       "statusLabel": "À venir",
       "category": "Collaboration",
       "description": "Espace de travail collaboratif open source pour les équipes publiques : édition de documents, partage sécurisé et archivage.",
+      "url": ""
+    },
+    {
+      "id": "inclusion-numerique",
+      "name": "Soutien à l'inclusion numérique",
+      "status": "roadmap",
+      "statusLabel": "À venir",
+      "category": "Société & Territoires",
+      "description": "Programmes et outils adaptés pour former les citoyens aux compétences numériques de base, en particulier dans les zones rurales.",
       "url": ""
     },
     {

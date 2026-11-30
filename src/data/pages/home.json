@@ -88,6 +88,44 @@
       "description": "Privilégier les logiciels libres, les standards ouverts et la maîtrise locale des infrastructures et des données publiques."
     }
   ],
+  "sectorsSection": {
+    "title": "Secteurs d'intervention",
+    "subtitle": "Nous accompagnons les acteurs publics et d'intérêt général sur l'ensemble des grands champs de l'action publique."
+  },
+  "sectors": [
+    {
+      "title": "Agriculture / rural",
+      "description": "Outils d'aide à la décision, suivi des filières et services numériques adaptés au monde rural."
+    },
+    {
+      "title": "Administration",
+      "description": "Dématérialisation des démarches, portails institutionnels et simplification du quotidien des agents."
+    },
+    {
+      "title": "Numérique",
+      "description": "Infrastructures souveraines, standards ouverts, identité numérique et biens communs réutilisables."
+    },
+    {
+      "title": "Éducation / formation",
+      "description": "Insertion professionnelle, accès aux formations et accompagnement des compétences numériques."
+    },
+    {
+      "title": "Santé / inclusion sociale",
+      "description": "Services accessibles à tous, orientation des usagers et prise en compte des langues nationales."
+    },
+    {
+      "title": "Environnement / déchets",
+      "description": "Collecte de données terrain, signalement citoyen et pilotage territorial des politiques environnementales."
+    },
+    {
+      "title": "Justice / Gouvernance",
+      "description": "Transparence de la commande publique, sécurisation du foncier et participation citoyenne."
+    },
+    {
+      "title": "Sécurité / Armée",
+      "description": "Outils internes maîtrisés, hébergement souverain et protection des données sensibles."
+    }
+  ],
   "ctaSection": {
     "title": "Un projet d'intérêt public ou envie de contribuer ?",
     "subtitle": "Échangeons directement autour de vos besoins de modernisation numérique ou de votre souhait de rejoindre les travaux du collectif.",

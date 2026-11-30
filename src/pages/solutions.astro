@@ -111,6 +111,35 @@ const badgeClass = (status: string) => {
           </article>
         ))}
       </div>
+
+      <div class="portal-card mt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6 p-8">
+        <div class="max-w-2xl">
+          <h2
+            class="text-xl sm:text-2xl font-bold text-[var(--portal-text)] mb-2"
+            data-cms-bind={b('proposeCta.title')}
+          >
+            {solutionsData.proposeCta.title}
+          </h2>
+          <p
+            class="text-sm sm:text-base text-[var(--portal-text-muted)]"
+            data-cms-bind={b('proposeCta.subtitle')}
+          >
+            {solutionsData.proposeCta.subtitle}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href={solutionsData.proposeCta.ctaHref}
+            class="portal-btn-primary"
+            data-cms-bind={b('proposeCta.ctaLabel')}
+          >
+            {solutionsData.proposeCta.ctaLabel}
+          </a>
+          <a href="/contact" class="portal-btn-secondary">
+            Voir la page contact
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </PortalLayout>

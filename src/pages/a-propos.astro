@@ -123,51 +123,124 @@ const b = (field: string) => `src/data/pages/about.json::${field}`;
   </section>
 
   <section class="portal-section">
-    <div class="portal-container space-y-12">
-      <div class="max-w-3xl">
+    <div class="portal-container">
+      <div class="max-w-2xl mb-10">
         <h2
-          class="text-2xl font-bold text-[var(--portal-text)] mb-3"
+          class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-2"
           data-cms-bind={b('actors.title')}
         >
           {aboutData.actors.title}
         </h2>
         <p
-          class="text-base text-[var(--portal-text-muted)] leading-relaxed"
-          data-cms-bind={b('actors.body')}
+          class="text-[var(--portal-text-muted)]"
+          data-cms-bind={b('actors.subtitle')}
         >
-          {aboutData.actors.body}
+          {aboutData.actors.subtitle}
         </p>
       </div>
 
-      <div>
-        <div class="max-w-2xl mb-6">
-          <h2
-            class="text-2xl font-bold text-[var(--portal-text)] mb-2"
-            data-cms-bind={b('inspirations.title')}
-          >
-            {aboutData.inspirations.title}
-          </h2>
-          <p
-            class="text-[var(--portal-text-muted)]"
-            data-cms-bind={b('inspirations.subtitle')}
-          >
-            {aboutData.inspirations.subtitle}
-          </p>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {aboutData.actors.items.map((actor, index) => (
+          <div class="portal-card">
+            <h3
+              class="text-base font-bold text-[var(--portal-text)] mb-2"
+              data-cms-bind={b(`actors.items.${index}.title`)}
+            >
+              {actor.title}
+            </h3>
+            <p
+              class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+              data-cms-bind={b(`actors.items.${index}.description`)}
+            >
+              {actor.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {aboutData.inspirations.items.map((item) => (
-            <div class="portal-card">
+  <section class="portal-section portal-section-alt">
+    <div class="portal-container">
+      <div class="max-w-2xl mb-10">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-2"
+          data-cms-bind={b('financing.title')}
+        >
+          {aboutData.financing.title}
+        </h2>
+        <p
+          class="text-[var(--portal-text-muted)]"
+          data-cms-bind={b('financing.subtitle')}
+        >
+          {aboutData.financing.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {aboutData.financing.items.map((option, index) => (
+          <div class="portal-card">
+            <span class="text-xs font-bold text-[var(--portal-green-text)] tracking-wider">{option.number}</span>
+            <h3
+              class="text-base font-bold text-[var(--portal-text)] mt-2 mb-2"
+              data-cms-bind={b(`financing.items.${index}.title`)}
+            >
+              {option.title}
+            </h3>
+            <p
+              class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+              data-cms-bind={b(`financing.items.${index}.description`)}
+            >
+              {option.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="max-w-2xl mb-8">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-2"
+          data-cms-bind={b('inspirations.title')}
+        >
+          {aboutData.inspirations.title}
+        </h2>
+        <p
+          class="text-[var(--portal-text-muted)]"
+          data-cms-bind={b('inspirations.subtitle')}
+        >
+          {aboutData.inspirations.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {aboutData.inspirations.items.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portal-card flex flex-col justify-between gap-3 group"
+          >
+            <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="text-base font-bold text-[var(--portal-text)]">{item.name}</h3>
+                <h3 class="text-base font-bold text-[var(--portal-text)] group-hover:text-[var(--portal-green-text)] transition-colors">
+                  {item.name}
+                </h3>
                 <span class="text-xs font-medium text-[var(--portal-text-muted)]">{item.country}</span>
               </div>
               <p class="text-sm text-[var(--portal-text-muted)] leading-relaxed">
                 {item.description}
               </p>
             </div>
-          ))}
-        </div>
+            <span class="portal-link">
+              <span>Visiter le site</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

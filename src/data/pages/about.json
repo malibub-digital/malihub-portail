@@ -6,7 +6,7 @@
   },
   "mission": {
     "title": "Notre mission",
-    "body": "Nous partons des problèmes vécus sur le terrain par les citoyens et les agents publics. Plutôt que de lancer de grands projets théoriques et coûteux, nous construisons des services numériques simples, réutilisables, souverains et mesurables par leur impact réel."
+    "body": "Au Mali, beaucoup d'initiatives utiles échouent faute de méthode ou d'accompagnement. Nous partons des problèmes vécus sur le terrain par les citoyens et les agents publics. Plutôt que de lancer de grands projets théoriques et coûteux, nous construisons des services numériques simples, réutilisables, souverains et mesurables par leur impact réel."
   },
   "methodology": {
     "title": "Notre méthodologie en 4 étapes",
@@ -38,33 +38,72 @@
     "title": "Nos principes",
     "items": [
       {
-        "title": "Autonomie",
+        "title": "Autonomie et responsabilité des équipes",
         "description": "Les équipes chargées d'un service disposent de la liberté opérationnelle nécessaire pour décider vite et s'adapter aux réalités du terrain."
       },
       {
-        "title": "Transparence",
-        "description": "Code source ouvert, documentation publique, standards partagés et suivi clair des résultats obtenus."
+        "title": "Transparence sur les budgets et les résultats",
+        "description": "Code source ouvert, documentation publique, standards partagés et suivi clair des budgets engagés et de l'impact obtenu."
       },
       {
-        "title": "Efficacité",
-        "description": "Priorité aux livraisons rapides, à la sobriété technique et à la résolution effective des problèmes des usagers."
+        "title": "Efficacité : on arrête ce qui ne fonctionne pas",
+        "description": "On renforce ce qui marche et on réoriente ou arrête ce qui ne produit pas d'impact concret pour les usagers."
       }
     ]
   },
   "actors": {
-    "title": "Les acteurs & le financement",
-    "body": "MaliHub s'appuie sur la collaboration entre des professionnels bénévoles ou missionnés de la diaspora et du Mali, des agents publics porteurs de projets et des partenaires institutionnels ou techniques. Les ressources sont orientées directement vers la conception, l'hébergement souverain et le déploiement de biens communs numériques réutilisables par tous."
+    "title": "Les acteurs",
+    "subtitle": "Chaque projet associe étroitement le terrain administratif et l'expertise numérique autour de quatre rôles complémentaires.",
+    "items": [
+      {
+        "title": "Organisation bénéficiaire",
+        "description": "Administration, collectivité ou institution publique qui porte le besoin métier et accueille le service."
+      },
+      {
+        "title": "Les intrapreneurs",
+        "description": "Agents issus de l'administration qui connaissent le terrain, pilotent le projet au quotidien et garantissent son adoption."
+      },
+      {
+        "title": "Équipe projet MaliHub",
+        "description": "Ingénieurs, designers et experts numériques mobilisés selon les besoins pour concevoir et déployer la solution."
+      },
+      {
+        "title": "Les sponsors",
+        "description": "Partenaires qui financent le projet — pouvant inclure l'organisation bénéficiaire ou des cofinanceurs publics."
+      }
+    ]
+  },
+  "financing": {
+    "title": "Financement",
+    "subtitle": "Des modalités souples et transparentes pour orienter les ressources directement vers la conception et le déploiement de biens communs numériques.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Financement par l'organisation bénéficiaire",
+        "description": "L'administration ou l'institution finance directement la conception et l'hébergement de son service."
+      },
+      {
+        "number": "02",
+        "title": "Cofinancement avec d'autres acteurs publics",
+        "description": "Mutualisation des moyens entre plusieurs administrations, collectivités ou partenaires institutionnels sur un besoin partagé."
+      },
+      {
+        "number": "03",
+        "title": "Soutien sur fonds propres MaliHub",
+        "description": "Dans certains cas, MaliHub peut amorcer ou soutenir un projet d'intérêt général sur ses propres ressources."
+      }
+    ]
   },
   "inspirations": {
     "title": "Nos inspirations",
     "subtitle": "Notre démarche s'inspire d'initiatives publiques et civiques qui ont prouvé l'efficacité d'équipes agiles au service de l'État et des citoyens.",
     "items": [
-      { "name": "Beta.gouv.fr", "country": "France", "description": "Réseau d'incubateurs de services publics numériques centrés sur l'impact." },
-      { "name": "Irembo", "country": "Rwanda", "description": "Portail unifié de référence pour la dématérialisation des démarches citoyennes." },
-      { "name": "Code for Canada", "country": "Canada", "description": "Collaboration entre talents numériques et administrations publiques." },
-      { "name": "USDS.gov", "country": "États-Unis", "description": "Équipe d'ingénierie dédiée à l'amélioration des services publics critiques." },
-      { "name": "TeamDigitale", "country": "Italie", "description": "Transformation numérique fondée sur des briques communes et un design system public." },
-      { "name": "GovTech", "country": "Singapour", "description": "Ingénierie publique pragmatique et infrastructures numériques partagées." }
+      { "name": "Beta.gouv.fr", "country": "France", "url": "https://beta.gouv.fr/", "description": "Réseau d'incubateurs de services publics numériques centrés sur l'impact." },
+      { "name": "Irembo", "country": "Rwanda", "url": "https://irembo.gov.rw/", "description": "Portail unifié de référence pour la dématérialisation des démarches citoyennes." },
+      { "name": "Code for Canada", "country": "Canada", "url": "https://codefor.ca/", "description": "Collaboration entre talents numériques et administrations publiques." },
+      { "name": "USDS.gov", "country": "États-Unis", "url": "https://www.usds.gov/", "description": "Équipe d'ingénierie dédiée à l'amélioration des services publics critiques." },
+      { "name": "TeamDigitale", "country": "Italie", "url": "https://teamdigitale.governo.it/", "description": "Transformation numérique fondée sur des briques communes et un design system public." },
+      { "name": "GovTech", "country": "Singapour", "url": "https://www.tech.gov.sg/", "description": "Ingénierie publique pragmatique et infrastructures numériques partagées." }
     ]
   }
 }

@@ -210,6 +210,44 @@ const b = (field: string) => `src/data/pages/home.json::${field}`;
 
   <section class="portal-section">
     <div class="portal-container">
+      <div class="max-w-2xl mb-10">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-[var(--portal-text)] mb-3"
+          data-cms-bind={b('sectorsSection.title')}
+        >
+          {homeData.sectorsSection.title}
+        </h2>
+        <p
+          class="text-[var(--portal-text-muted)]"
+          data-cms-bind={b('sectorsSection.subtitle')}
+        >
+          {homeData.sectorsSection.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {homeData.sectors.map((sector, index) => (
+          <div class="portal-card">
+            <h3
+              class="text-base font-bold text-[var(--portal-text)] mb-2"
+              data-cms-bind={b(`sectors.${index}.title`)}
+            >
+              {sector.title}
+            </h3>
+            <p
+              class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+              data-cms-bind={b(`sectors.${index}.description`)}
+            >
+              {sector.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section portal-section-alt">
+    <div class="portal-container">
       <div class="portal-card flex flex-col md:flex-row md:items-center md:justify-between gap-6 p-8">
         <div class="max-w-2xl">
           <h2
