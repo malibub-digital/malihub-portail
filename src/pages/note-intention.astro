@@ -1,0 +1,399 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import noteData from '../data/pages/note-intention.json';
+import '../styles/note-intention.css';
+
+const b = (field: string) => `src/data/pages/note-intention.json::${field}`;
+const mailtoHref = `mailto:${noteData.meta.email}?subject=${encodeURIComponent(noteData.nextStep.ctaSubject)}`;
+---
+
+<PortalLayout
+  title="Note d'intention — MaliHub"
+  description="Note d'intention du collectif MaliHub pour accompagner la modernisation numérique des services publics au Mali."
+>
+  <div class="ni-action-bar ni-no-print">
+    <div class="portal-container py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-sm text-[var(--portal-text-muted)]">
+        <span class="portal-badge portal-badge-prod">{noteData.meta.documentType}</span>
+        <span class="hidden sm:inline">Document synthétique prêt à partager ou imprimer en PDF</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          id="btn-export-pdf"
+          class="portal-btn-primary gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9V2h12v7" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="6" y="14" width="12" height="8" rx="1" />
+          </svg>
+          <span>Exporter en PDF</span>
+        </button>
+        <a href={mailtoHref} class="portal-btn-secondary">
+          Planifier un entretien
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <article class="ni-doc portal-section">
+    <div class="portal-container max-w-4xl">
+      <div class="ni-print-only items-center justify-between pb-3 mb-4 border-b border-slate-200 text-xs text-slate-600">
+        <div class="flex items-center gap-2">
+          <img src="/images/logo-malihub.svg" alt="MaliHub" class="h-5 w-auto" />
+          <strong class="text-slate-900">MaliHub</strong>
+          <span>— {noteData.meta.documentType}</span>
+        </div>
+        <div>{noteData.meta.website} · {noteData.meta.email}</div>
+      </div>
+
+      <section class="ni-cover-card ni-print-cover-grid ni-block mb-8 grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 ni-cover-media">
+          <img
+            src="/images/note-intention-hero.jpg"
+            alt="Services publics numériques modernes au Mali"
+            loading="eager"
+          />
+        </div>
+        <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+          <div class="portal-tricolor-bar mb-4" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="portal-eyebrow mb-2" data-cms-bind={b('cover.eyebrow')}>
+            {noteData.cover.eyebrow}
+          </p>
+          <h1
+            class="text-2xl sm:text-3xl font-extrabold text-[var(--portal-text)] leading-tight mb-3"
+            data-cms-bind={b('cover.title')}
+          >
+            {noteData.cover.title}
+          </h1>
+          <p
+            class="text-sm sm:text-base text-[var(--portal-text-muted)] leading-relaxed mb-5"
+            data-cms-bind={b('cover.subtitle')}
+          >
+            {noteData.cover.subtitle}
+          </p>
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-[var(--portal-text-muted)] pt-3 border-t border-[var(--portal-border)]">
+            <span>Site web : <a href="https://www.malihub.digital" class="text-[var(--portal-green-text)] font-semibold">{noteData.meta.website}</a></span>
+            <span>E-mail : <a href={`mailto:${noteData.meta.email}`} class="text-[var(--portal-green-text)] font-semibold">{noteData.meta.email}</a></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ni-callout ni-block mb-10" aria-labelledby="ni-intro-title">
+        <h2
+          id="ni-intro-title"
+          class="text-xl font-extrabold text-[var(--portal-text)] mb-2.5"
+          data-cms-bind={b('intro.title')}
+        >
+          {noteData.intro.title}
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--portal-text-muted)] leading-relaxed">
+          <span data-cms-bind={b('intro.body')}>{noteData.intro.body}</span>{' '}
+          <strong class="text-[var(--portal-green-text)] font-bold" data-cms-bind={b('intro.highlight')}>
+            {noteData.intro.highlight}
+          </strong>{' '}
+          <span class="font-semibold text-[var(--portal-text)]" data-cms-bind={b('intro.closing')}>
+            {noteData.intro.closing}
+          </span>
+        </p>
+      </section>
+
+      <section class="ni-block mb-10" aria-labelledby="ni-shortcut-title">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="ni-section-num" aria-hidden="true">{noteData.shortcut.number}</span>
+          <h2
+            id="ni-shortcut-title"
+            class="text-xl sm:text-2xl font-extrabold text-[var(--portal-text)]"
+            data-cms-bind={b('shortcut.title')}
+          >
+            {noteData.shortcut.title}
+          </h2>
+        </div>
+        <p
+          class="text-sm sm:text-base text-[var(--portal-text-muted)] mb-5"
+          data-cms-bind={b('shortcut.intro')}
+        >
+          {noteData.shortcut.intro}
+        </p>
+        <div class="ni-print-grid-2 grid grid-cols-1 md:grid-cols-2 gap-5">
+          {noteData.shortcut.levers.map((lever, idx) => (
+            <div class="portal-card">
+              <div class="w-9 h-9 rounded-lg bg-[var(--portal-accent-soft)] text-[var(--portal-green-text)] flex items-center justify-center mb-3" aria-hidden="true">
+                {idx === 0 ? (
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                ) : (
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </div>
+              <h3
+                class="text-base font-bold text-[var(--portal-text)] mb-2"
+                data-cms-bind={b(`shortcut.levers.${idx}.title`)}
+              >
+                {lever.title}
+              </h3>
+              <p
+                class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                data-cms-bind={b(`shortcut.levers.${idx}.description`)}
+              >
+                {lever.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="ni-block mb-10" aria-labelledby="ni-method-title">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="ni-section-num" aria-hidden="true">{noteData.method.number}</span>
+          <h2
+            id="ni-method-title"
+            class="text-xl sm:text-2xl font-extrabold text-[var(--portal-text)]"
+            data-cms-bind={b('method.title')}
+          >
+            {noteData.method.title}
+          </h2>
+        </div>
+        <p
+          class="text-sm sm:text-base text-[var(--portal-text-muted)] mb-5"
+          data-cms-bind={b('method.intro')}
+        >
+          {noteData.method.intro}
+        </p>
+        <div class="ni-print-grid-3 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {noteData.method.pillars.map((pillar, idx) => (
+            <div class="ni-pillar-card">
+              <div class="ni-pillar-badge" aria-hidden="true">{pillar.step}</div>
+              <h3
+                class="text-base font-bold text-[var(--portal-text)] mb-2"
+                data-cms-bind={b(`method.pillars.${idx}.title`)}
+              >
+                {pillar.title}
+              </h3>
+              <p
+                class="text-sm text-[var(--portal-text-muted)] leading-relaxed"
+                data-cms-bind={b(`method.pillars.${idx}.description`)}
+              >
+                {pillar.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="ni-block mb-10" aria-labelledby="ni-collective-title">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="ni-section-num" aria-hidden="true">{noteData.collective.number}</span>
+          <h2
+            id="ni-collective-title"
+            class="text-xl sm:text-2xl font-extrabold text-[var(--portal-text)]"
+            data-cms-bind={b('collective.title')}
+          >
+            {noteData.collective.title}
+          </h2>
+        </div>
+        <div class="ni-print-collectif-grid grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-7">
+            <p
+              class="text-sm sm:text-base text-[var(--portal-text-muted)] leading-relaxed mb-4"
+              data-cms-bind={b('collective.intro')}
+            >
+              {noteData.collective.intro}
+            </p>
+            <ul class="space-y-2.5">
+              {noteData.collective.points.map((pt, idx) => (
+                <li class="flex items-start gap-2.5 text-sm text-[var(--portal-text-muted)]">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-[var(--portal-green)] flex-shrink-0" aria-hidden="true"></span>
+                  <span>
+                    <strong class="text-[var(--portal-text)]" data-cms-bind={b(`collective.points.${idx}.label`)}>
+                      {pt.label} :
+                    </strong>{' '}
+                    <span data-cms-bind={b(`collective.points.${idx}.description`)}>{pt.description}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="md:col-span-5">
+            <img
+              src="/images/note-intention-collectif.jpg"
+              alt="Collectif de Maliens collaborant pour les services publics numériques"
+              class="ni-collectif-img w-full rounded-xl border border-[var(--portal-border)] object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <table class="ni-compare-table">
+          <thead>
+            <tr>
+              <th>Critère</th>
+              <th>Cabinet privé classique</th>
+              <th class="ni-col-malihub">Collectif MaliHub</th>
+            </tr>
+          </thead>
+          <tbody>
+            {noteData.collective.comparison.map((row, idx) => (
+              <tr>
+                <td class="font-semibold text-[var(--portal-text)]" data-cms-bind={b(`collective.comparison.${idx}.criterion`)}>
+                  {row.criterion}
+                </td>
+                <td class="text-[var(--portal-text-muted)]" data-cms-bind={b(`collective.comparison.${idx}.privateFirm`)}>
+                  {row.privateFirm}
+                </td>
+                <td class="ni-col-malihub" data-cms-bind={b(`collective.comparison.${idx}.malihub`)}>
+                  {row.malihub}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ni-block mb-10" aria-labelledby="ni-services-title">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="ni-section-num" aria-hidden="true">{noteData.services.number}</span>
+          <h2
+            id="ni-services-title"
+            class="text-xl sm:text-2xl font-extrabold text-[var(--portal-text)]"
+            data-cms-bind={b('services.title')}
+          >
+            {noteData.services.title}
+          </h2>
+        </div>
+        <p
+          class="text-sm sm:text-base text-[var(--portal-text-muted)] mb-5"
+          data-cms-bind={b('services.intro')}
+        >
+          {noteData.services.intro}
+        </p>
+
+        <div class="mb-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="portal-badge portal-badge-prod">Déjà opérationnel</span>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[var(--portal-text)]" data-cms-bind={b('services.readyTitle')}>
+              {noteData.services.readyTitle}
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {noteData.services.readyItems.map((item, idx) => (
+              <div class="ni-ready-card">
+                <h4 class="text-sm font-bold text-[var(--portal-green-text)] mb-1" data-cms-bind={b(`services.readyItems.${idx}.name`)}>
+                  {item.name}
+                </h4>
+                <p class="text-xs sm:text-sm text-[var(--portal-text-muted)] leading-relaxed" data-cms-bind={b(`services.readyItems.${idx}.description`)}>
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="portal-badge portal-badge-roadmap">À co-construire</span>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[var(--portal-text)]" data-cms-bind={b('services.buildTitle')}>
+              {noteData.services.buildTitle}
+            </h3>
+          </div>
+          <div class="ni-print-grid-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+            {noteData.services.buildItems.map((item, idx) => (
+              <div class="portal-card">
+                <h4 class="text-sm font-bold text-[var(--portal-text)] mb-1.5" data-cms-bind={b(`services.buildItems.${idx}.category`)}>
+                  {item.category}
+                </h4>
+                <p class="text-xs sm:text-sm text-[var(--portal-text-muted)] leading-relaxed" data-cms-bind={b(`services.buildItems.${idx}.description`)}>
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="ni-test-box ni-block mb-10" aria-labelledby="ni-nextstep-title">
+        <div class="ni-print-test-grid grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-4 text-center md:text-left">
+            <div class="text-xs font-semibold uppercase tracking-widest text-emerald-300 mb-1">
+              Étape {noteData.nextStep.number} · Projet pilote
+            </div>
+            <div class="ni-test-number" data-cms-bind={b('nextStep.badge')}>
+              {noteData.nextStep.badge}
+            </div>
+            <div class="text-xs text-slate-300 mt-1">
+              Entretien rapide + diagnostic gratuit
+            </div>
+          </div>
+          <div class="md:col-span-8">
+            <h2
+              id="ni-nextstep-title"
+              class="text-lg sm:text-xl font-extrabold text-white mb-2.5"
+              data-cms-bind={b('nextStep.title')}
+            >
+              {noteData.nextStep.title}
+            </h2>
+            <p
+              class="text-sm text-slate-200 leading-relaxed mb-4"
+              data-cms-bind={b('nextStep.body')}
+            >
+              {noteData.nextStep.body}
+            </p>
+            <div class="flex flex-wrap items-center gap-3 ni-no-print">
+              <a
+                href={mailtoHref}
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-bold bg-[#F5C518] text-slate-950 hover:opacity-95 transition-opacity"
+              >
+                {noteData.nextStep.ctaLabel}
+              </a>
+              <a href="/solutions" class="text-sm font-semibold text-emerald-300 hover:underline">
+                Voir toutes nos solutions →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="portal-card ni-block" aria-labelledby="ni-closing-title">
+        <div class="portal-tricolor-bar mb-3" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <h2
+          id="ni-closing-title"
+          class="text-lg sm:text-xl font-extrabold text-[var(--portal-text)] mb-2"
+          data-cms-bind={b('closing.title')}
+        >
+          {noteData.closing.title}
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--portal-text-muted)] leading-relaxed mb-5">
+          <span data-cms-bind={b('closing.body')}>{noteData.closing.body}</span>{' '}
+          <strong class="text-[var(--portal-green-text)]" data-cms-bind={b('closing.highlight')}>
+            {noteData.closing.highlight}
+          </strong>{' '}
+          <span data-cms-bind={b('closing.ending')}>{noteData.closing.ending}</span>
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--portal-border)] text-sm">
+          <div class="font-bold text-[var(--portal-text)]">Contact : MaliHub</div>
+          <div class="flex flex-wrap gap-x-5 gap-y-1 text-[var(--portal-text-muted)]">
+            <span>E-mail : <a href={`mailto:${noteData.meta.email}`} class="text-[var(--portal-green-text)] font-semibold">{noteData.meta.email}</a></span>
+            <span>Site web : <a href="https://www.malihub.digital" class="text-[var(--portal-green-text)] font-semibold">{noteData.meta.website}</a></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </article>
+</PortalLayout>
+
+<script>
+  const exportBtn = document.getElementById('btn-export-pdf');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      window.print();
+    });
+  }
+</script>

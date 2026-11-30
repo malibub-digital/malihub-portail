@@ -5,7 +5,7 @@ import gitCms from '@malihub/git-headless-cms-astro';
 
 export default defineConfig({
   site: 'https://malihub.digital',
-  output: 'server',
+  output: 'hybrid',
   adapter: node({
     mode: 'standalone'
   }),

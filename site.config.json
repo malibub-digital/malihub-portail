@@ -13,6 +13,7 @@
     "links": [
       { "label": "Accueil", "href": "/" },
       { "label": "Solutions & Feuille de route", "href": "/solutions" },
+      { "label": "Note d'intention", "href": "/note-intention" },
       { "label": "À propos", "href": "/a-propos" },
       { "label": "Contact", "href": "/contact" }
     ]
@@ -31,6 +32,7 @@
     {
       "colTitle": "Le collectif",
       "links": [
+        { "label": "Note d'intention", "href": "/note-intention" },
         { "label": "À propos de MaliHub", "href": "/a-propos" },
         { "label": "Solutions & Feuille de route", "href": "/solutions" },
         { "label": "Contact", "href": "/contact" }

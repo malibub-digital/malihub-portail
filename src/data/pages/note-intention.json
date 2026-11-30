@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "documentType": "Note d'intention",
+    "date": "2026",
+    "website": "www.malihub.digital",
+    "email": "contact@malihub.digital"
+  },
+  "cover": {
+    "eyebrow": "Note d'intention — MaliHub",
+    "title": "Transformation numérique des services publics au Mali",
+    "subtitle": "Accompagner la modernisation du service public, en mettant les logiciels libres, l'intelligence artificielle et la souveraineté numérique au service des usagers."
+  },
+  "intro": {
+    "title": "Pourquoi nous vous écrivons",
+    "body": "La plupart des grands projets numériques administratifs échouent car ils prennent trop de temps, coûtent trop cher et sont déconnectés des besoins réels.",
+    "highlight": "Nous proposons une alternative pragmatique : construire des services publics numériques robustes, utiles et souverains.",
+    "closing": "Ne tardons plus !"
+  },
+  "shortcut": {
+    "number": "1",
+    "title": "Le raccourci technologique",
+    "intro": "Nous ne croyons pas qu'il faille copier les étapes de numérisation d'hier. Aujourd'hui, deux leviers permettent de brûler les étapes :",
+    "levers": [
+      {
+        "title": "Logiciels libres et auto-hébergement",
+        "description": "Les outils numériques libres (open source) sont aujourd'hui matures et très robustes. Ils offrent des alternatives gratuites et éthiques à la quasi-totalité des logiciels commerciaux. Auto-hébergés sur vos propres serveurs, ils vous font gagner un temps précieux et vous garantissent la propriété de votre infrastructure dès le premier jour."
+      },
+      {
+        "title": "L'IA comme accélérateur de performance",
+        "description": "L'intelligence artificielle n'est pas un gadget. Elle permet aujourd'hui de développer des logiciels complexes en quelques semaines plutôt qu'en plusieurs mois, de concevoir des interfaces fluides, d'analyser des documents et d'automatiser des procédures avec une précision inédite."
+      }
+    ]
+  },
+  "method": {
+    "number": "2",
+    "title": "Notre méthode : l'impact avant tout",
+    "intro": "Nous refusons le gaspillage des ressources publiques. Notre démarche repose sur une redevabilité réelle :",
+    "pillars": [
+      {
+        "step": "1",
+        "title": "Cycles de 3 mois",
+        "description": "Nous ne lançons pas de projets flous. Nous travaillons par tranches de 3 mois. Si après ce court délai l'impact n'est pas démontré, nous interrompons ou nous changeons de direction. Chaque investissement sert une utilité mesurable."
+      },
+      {
+        "step": "2",
+        "title": "Zéro superflu",
+        "description": "Nous ne sommes pas des consultants qui livrent des rapports. Nous sommes des bâtisseurs qui livrent des outils utilisables dès les premières semaines."
+      },
+      {
+        "step": "3",
+        "title": "Transparence totale",
+        "description": "Notre fonctionnement est ouvert. Vous savez exactement ce qui est construit, pourquoi, et comment les ressources sont utilisées."
+      }
+    ]
+  },
+  "collective": {
+    "number": "3",
+    "title": "Pourquoi un collectif engagé plutôt qu'un cabinet privé ?",
+    "intro": "Un cabinet privé cherche souvent à maximiser sa marge et à créer une dépendance. MaliHub est un collectif de Maliens — ingénieurs, designers et spécialistes du numérique — organisé pour inverser cette logique :",
+    "points": [
+      {
+        "label": "Intérêt public",
+        "description": "Notre but est la réussite du service numérique et l'impact pour les citoyens, pas le profit."
+      },
+      {
+        "label": "Transfert de savoir",
+        "description": "Nous accompagnons les équipes de l'administration dans leur montée en compétence pour qu'elles gagnent en autonomie."
+      },
+      {
+        "label": "Coûts optimisés",
+        "description": "Sans marge commerciale superflue, toute la valeur est réinvestie dans la qualité technique et la formation de vos équipes."
+      }
+    ],
+    "comparison": [
+      {
+        "criterion": "Objectif",
+        "privateFirm": "Maximisation de la marge",
+        "malihub": "Réussite du service public"
+      },
+      {
+        "criterion": "Relation",
+        "privateFirm": "Dépendance technique",
+        "malihub": "Transfert de savoir et autonomie"
+      },
+      {
+        "criterion": "Coût",
+        "privateFirm": "Frais de consultants élevés",
+        "malihub": "Valeur réinvestie dans la technique"
+      }
+    ]
+  },
+  "services": {
+    "number": "4",
+    "title": "Ce que nous pouvons mettre en commun",
+    "intro": "Plutôt que de repartir de zéro, nous mettons déjà à disposition un socle numérique ouvert et éprouvé, et nous co-construisons avec vous les services prioritaires :",
+    "readyTitle": "Briques déjà en production & réalisations",
+    "readyItems": [
+      {
+        "name": "DSML & Sites Faciles",
+        "description": "Design System public et socle de portails institutionnels accessibles, rapides à déployer et simples à administrer."
+      },
+      {
+        "name": "Formulaires Faciles",
+        "description": "Plateforme de dématérialisation des démarches administratives avec suivi de dossiers."
+      },
+      {
+        "name": "Mali Connecte",
+        "description": "Authentification unique (SSO) sécurisée pour les agents publics et les usagers."
+      },
+      {
+        "name": "Réalisations terrain",
+        "description": "Mali Job (insertion professionnelle multilingue français, bambara, N'Ko) et modèle de Portail Consulaire réplicable."
+      }
+    ],
+    "buildTitle": "Chantiers à co-construire ensemble",
+    "buildItems": [
+      {
+        "category": "Modernisation",
+        "description": "État civil, gestion sécurisée du foncier, collecte moderne des recettes et facturation numérique."
+      },
+      {
+        "category": "Infrastructures",
+        "description": "Cloud souverain, suite bureautique collaborative open source et sécurisation des données."
+      },
+      {
+        "category": "Services & IA",
+        "description": "IA de l'agent public, dialogue citoyen multilingue, plateformes d'enquêtes et outils d'aide à la décision."
+      }
+    ]
+  },
+  "nextStep": {
+    "number": "5",
+    "title": "Prochaine étape : un entretien rapide et un test de 3 mois",
+    "badge": "3 mois",
+    "body": "Nous ne demandons pas de contrat pluriannuel. Nous vous proposons d'abord un entretien rapide (30 minutes) pour évaluer vos besoins et vos problématiques prioritaires, suivi d'un diagnostic gratuit et d'une phase d'expérimentation de 3 mois sur un problème précis de votre administration. À la fin de cette période, les résultats parleront d'eux-mêmes.",
+    "ctaLabel": "Planifier un entretien rapide",
+    "ctaSubject": "Demande d'entretien — Projet pilote 3 mois (MaliHub)"
+  },
+  "closing": {
+    "title": "Une démarche sincère pour une époque de changement",
+    "body": "Nous vivons une période de transformations historiques au Mali et en Afrique de l'Ouest. Cette mutation nécessite des partenaires engagés, capables de proposer des solutions honnêtes et performantes. Notre démarche est dictée par une volonté sincère :",
+    "highlight": "participer activement et avec enthousiasme au développement du pays",
+    "ending": "en mettant les meilleurs outils technologiques actuels au service de l'État et des citoyens."
+  }
+}
