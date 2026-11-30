@@ -8,12 +8,22 @@ import '../styles/portal.css';
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
 const {
   title = `${siteConfig.title} — ${siteConfig.tagline}`,
-  description = siteConfig.description
+  description = siteConfig.description,
+  ogImage = '/images/og-malihub.jpg',
+  ogType = 'website'
 } = Astro.props;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://malihub.digital';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const absoluteOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, siteOrigin).toString();
 ---
 
 <BaseLayout
@@ -21,6 +31,26 @@ const {
   description={description}
   emergencyNotice={siteConfig.emergencyNotice}
 >
+  <Fragment slot="head">
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteConfig.title} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:secure_url" content={absoluteOgImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+  </Fragment>
+
   <Header
     slot="header"
     title={siteConfig.title}
